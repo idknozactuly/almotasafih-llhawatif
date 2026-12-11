@@ -195,4 +195,15 @@ if (content::WebContents::HasLiveWebContentsForBrowserContext(profile)) { return
 sed -i 's/|| mSupportedProfileType == SupportedProfileType.REGULAR) {/|| mSupportedProfileType == SupportedProfileType.REGULAR || mSupportedProfileType == SupportedProfileType.MIXED) {/' chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 sed -i 's/|| mSupportedProfileType == SupportedProfileType.OFF_THE_RECORD) {/|| mSupportedProfileType == SupportedProfileType.OFF_THE_RECORD || mSupportedProfileType == SupportedProfileType.MIXED) {/' chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 
+# المتصفح: العربية فقط — حصر لغات حزم الموارد على أندرويد
+# (en-US يبقى احتياطيًا داخليًا في ملفات GRD ولا يظهر للمستخدم).
+cat >> build/config/locales.gni <<'ALMOTASAFIH_LOCALES_EOF'
+
+# المتصفح: حصر لغات الحزم بالعربية (en-US احتياطي داخلي غير مرئي للمستخدم).
+platform_pak_locales = [ "ar", "en-US" ]
+locales_without_pseudolocales = platform_pak_locales
+locales_with_pseudolocales = platform_pak_locales
+android_bundle_locales_as_resources = [ "ar", "en" ]
+ALMOTASAFIH_LOCALES_EOF
+
 export PATCHED=1
