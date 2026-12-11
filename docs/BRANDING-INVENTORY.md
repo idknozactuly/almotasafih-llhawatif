@@ -1,11 +1,11 @@
-# جرد العلامة — Titanium Browser for Android
+# جرد العلامة — المتصفح للهواتف Browser for Android
 
 المواضع المطلوب تغييرها لإعادة التسمية الكاملة:
 
 | الملف | ما فيه | الأداة |
 |---|---|---|
-| `args.gn` | `chrome_public_manifest_package = "io.github.jqssun.helium"` | الخطوة 1 في `tools/rebrand-titanium.sh` |
-| `build.sh` | سطور استبدال `VANADIUM→TITANIUM` (3 أسطر) | تُضاف بعدها أسطر `TITANIUM→<اسمك>` |
+| `args.gn` | `chrome_public_manifest_package = "io.github.jqssun.helium"` | الخطوة 1 في `tools/rebrand-almotasafih.sh` |
+| `build.sh` | سطور استبدال `VANADIUM→ALMOTASAFIH` (3 أسطر) | تُضاف بعدها أسطر `ALMOTASAFIH→<اسمك>` |
 | `res/icon.svg`, `res/drawable/themed_app_icon.xml` | الشعار والأيقونة المتحولة | استبدال يدوي بالشعار الجديد |
 | `fastlane/metadata/**` | اسم المتجر والوصف | الخطوة 3 |
 | `README.md` | نصوص المستودع | يدوي |

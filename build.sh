@@ -24,9 +24,10 @@ rm -rf $SCRIPT_DIR/vanadium/patches/*javascript-optimizer-{site-setting,settings
 rm -rf $SCRIPT_DIR/vanadium/patches/*component-updates.patch
 rm -rf $SCRIPT_DIR/vanadium/patches/*{pdf,PDF,for-content-public,toolbar-button,configs-from-config-app,config-app-parsing,new-tab-card,predictive-back}*.patch
 # rm -rf $SCRIPT_DIR/vanadium/patches/*crashpad*.patch
-replace "$SCRIPT_DIR/vanadium/patches" "VANADIUM" "TITANIUM"
-replace "$SCRIPT_DIR/vanadium/patches" "Vanadium" "Titanium"
-replace "$SCRIPT_DIR/vanadium/patches" "vanadium" "titanium"
+find "$SCRIPT_DIR/vanadium/patches" -type f -exec sed -i 's@Vanadium\([A-Z]\)@Almotasafih\1@g' {} +
+replace "$SCRIPT_DIR/vanadium/patches" "VANADIUM" "ALMOTASAFIH"
+replace "$SCRIPT_DIR/vanadium/patches" "Vanadium" "المتصفح للهواتف"
+replace "$SCRIPT_DIR/vanadium/patches" "vanadium" "almotasafih"
 git am --whitespace=nowarn --keep-non-patch $SCRIPT_DIR/vanadium/patches/*.patch
 
 gclient sync -D --no-history --nohooks
