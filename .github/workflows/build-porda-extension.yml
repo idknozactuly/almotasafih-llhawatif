@@ -1,0 +1,37 @@
+name: Build Porda AI extension
+
+on:
+  push:
+    paths:
+      - 'third_party/porda-ai-extension/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: third_party/porda-ai-extension/package-lock.json
+
+      - name: Build
+        working-directory: third_party/porda-ai-extension
+        run: |
+          npm ci
+          npm run build
+          npm run build_offscreen
+
+      - name: Package
+        working-directory: third_party/porda-ai-extension
+        run: |
+          mkdir -p zipped
+          zip -qr zipped/porda-ai-extension.zip scripts manifest.json assets src
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: porda-ai-extension
+          path: third_party/porda-ai-extension/zipped/porda-ai-extension.zip
