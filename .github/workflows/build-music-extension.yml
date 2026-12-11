@@ -1,0 +1,36 @@
+name: Build music removal extension
+
+on:
+  push:
+    paths:
+      - 'third_party/almotasafih-music/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Vendor onnxruntime-web
+        working-directory: third_party/almotasafih-music
+        run: |
+          ORT_VERSION=1.20.1
+          curl -fsSLo /tmp/ort.tgz "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-${ORT_VERSION}.tgz"
+          mkdir -p /tmp/ortpkg vendor
+          tar -xzf /tmp/ort.tgz -C /tmp/ortpkg
+          cp /tmp/ortpkg/package/dist/ort.min.js vendor/
+          cp /tmp/ortpkg/package/dist/ort-wasm-*.wasm vendor/
+          cp /tmp/ortpkg/package/dist/ort-wasm-*.mjs vendor/
+          ls -la vendor/
+
+      - name: Package
+        working-directory: third_party/almotasafih-music
+        run: |
+          mkdir -p zipped
+          zip -qr zipped/almotasafih-music-extension.zip manifest.json _locales src pages ui vendor README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: almotasafih-music-extension
+          path: third_party/almotasafih-music/zipped/almotasafih-music-extension.zip

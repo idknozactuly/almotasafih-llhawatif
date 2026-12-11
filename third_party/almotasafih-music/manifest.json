@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "default_locale": "ar",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDesc__",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "storage"],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://cdn-lfs.huggingface.co/*",
+    "https://cas-bridge.xethub.hf.co/*"
+  ],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "ui/popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/lookahead.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

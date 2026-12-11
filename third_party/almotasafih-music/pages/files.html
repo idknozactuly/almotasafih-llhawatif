@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إزالة الموسيقى — معالجة ملف</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #fff; color: #111; max-width: 640px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: #777; margin: 0 0 20px; font-size: 14px; }
+  .drop { border: 2px dashed #ccc; border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; }
+  .drop:hover { border-color: #2B2B30; }
+  button { padding: 10px 18px; border: 1px solid #ddd; background: #2B2B30; color: #fff; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .bar { height: 8px; background: #eee; border-radius: 4px; margin: 16px 0 6px; overflow: hidden; display: none; }
+  .bar > div { height: 100%; background: #2B2B30; width: 0; }
+  .status { font-size: 13px; color: #666; min-height: 18px; }
+  a.download { display: none; margin-top: 14px; }
+  .note { margin-top: 24px; font-size: 12px; color: #999; line-height: 1.7; }
+</style>
+</head>
+<body>
+<h1>إزالة الموسيقى من ملف</h1>
+<p class="sub">اختر ملف صوت أو فيديو — تُفصل الموسيقى ويبقى الصوت. الملف لا يغادر جهازك.</p>
+<div class="drop" id="drop">اسحب الملف هنا أو انقر للاختيار<br><small>MP3, WAV, M4A, MP4, WebM…</small></div>
+<input type="file" id="file" accept="audio/*,video/*" hidden>
+<div class="bar" id="bar"><div id="fill"></div></div>
+<div class="status" id="status"></div>
+<button id="save" class="download">تنزيل الملف النظيف (WAV)</button>
+<p class="note">النموذج (165MB) يُنزَّل مرة واحدة عند أول استخدام ثم يعمل دون إنترنت، ويُتحقق من سلامته (SHA-256). المعالجة كاملة داخل المتصفح.</p>
+<script src="files.js"></script>
+</body>
+</html>
